@@ -20,7 +20,7 @@ Other scripts:
 | ---------------- | ---------------------------------------------------------------- |
 | `npm run build`  | Production build. Writes the static site to `out/`.              |
 | `npm run lint`   | ESLint.                                                          |
-| `npm run icons`  | Regenerates favicon, Apple touch icon and Open Graph image from `public/logo.png`. |
+| `npm run icons`  | Regenerates the favicon and Apple touch icon from `public/logo.png`. |
 
 To preview the production build: `npm run build`, then serve the `out/` folder
 with any static server (for example `npx serve out`).
@@ -50,7 +50,8 @@ Recommended sizes are in [`public/images/README.md`](public/images/README.md).
 Photos show in full colour inside a 2px ink frame.
 
 The logo lives at `public/logo.png`. If you replace it, run `npm run icons` to
-regenerate the favicon and social preview image.
+regenerate the favicon. The social preview image is drawn in code
+(`src/app/opengraph-image.tsx`) and rebuilds automatically.
 
 ---
 

@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
  * so it can assemble on load and shift with the pointer.
  * dx/dy/rot: where each facet flies in from. depth: how far it moves with the pointer.
  */
-const facets = [
+export const facets = [
   { id: "top-left", points: "22,4 348,128 22,128", fill: "var(--color-crimson)", dx: "-60%", dy: "-80%", rot: "-14deg", depth: 10 },
   { id: "top-right", points: "22,4 440,4 348,128", fill: "var(--color-coral)", dx: "40%", dy: "-120%", rot: "8deg", depth: 14 },
   { id: "right", points: "348,128 440,4 440,212 243,443", fill: "var(--color-magenta)", dx: "90%", dy: "-30%", rot: "12deg", depth: 18 },
