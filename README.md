@@ -1,36 +1,137 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Z-Hams — marketing site
 
-## Getting Started
+Company website for Z-Hams, a software company in Chennai. The visual system is built from the faceted logo.
+Next.js (App Router) + TypeScript + Tailwind CSS v4, exported as static HTML.
 
-First, run the development server:
+---
+
+## Run it locally
+
+Requires Node.js 20 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command          | What it does                                                     |
+| ---------------- | ---------------------------------------------------------------- |
+| `npm run build`  | Production build. Writes the static site to `out/`.              |
+| `npm run lint`   | ESLint.                                                          |
+| `npm run icons`  | Regenerates favicon, Apple touch icon and Open Graph image from `public/logo.png`. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To preview the production build: `npm run build`, then serve the `out/` folder
+with any static server (for example `npx serve out`).
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Swap in real photos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Every image slot is already wired to a file in `public/images/`. Until a file
+exists, a pale-taupe placeholder is shown in its place. To add a photo, drop a
+file with the **exact** name below into `public/images/` and rebuild (or restart
+`npm run dev`). No code changes needed.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| File                | Where it appears                         | Ratio |
+| ------------------- | ---------------------------------------- | ----- |
+| `rhyomai.jpg`       | Home, Work, case study header            | 4:5   |
+| `rhyomai-2.jpg`     | Case study, screens (patient app)        | 16:10 |
+| `rhyomai-3.jpg`     | Case study, screens (admin panel)        | 16:10 |
+| `lokesh.jpg`        | Founders (home and About)                | 3:4   |
+| `aravindh.jpg`      | Founders (home and About)                | 3:4   |
+| `vettri-selvam.jpg` | Founders (home and About)                | 3:4   |
+| `team.jpg`          | About, whole team                        | 16:10 |
 
-## Deploy on Vercel
+Until `rhyomai.jpg` exists, coded app screens are shown instead of a placeholder.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Recommended sizes are in [`public/images/README.md`](public/images/README.md).
+Photos show in full colour inside a 2px ink frame.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The logo lives at `public/logo.png`. If you replace it, run `npm run icons` to
+regenerate the favicon and social preview image.
+
+---
+
+## Connect the contact form
+
+The form posts to [Web3Forms](https://web3forms.com) (free, no backend needed).
+
+1. Go to web3forms.com, enter the inbox that should receive enquiries, and copy the **access key** they email you.
+2. Copy `.env.example` to `.env.local` and paste the key:
+
+   ```bash
+   NEXT_PUBLIC_FORM_KEY=your-access-key-here
+   ```
+
+3. Restart `npm run dev`. Submissions now arrive in that inbox.
+
+The access key is designed to be public, so it is fine that it ships in the
+browser bundle. Without a key, the form shows a friendly "not connected yet"
+message pointing visitors to your email address.
+
+---
+
+## Edit content
+
+- **Contact details, social links, site URL:** `src/lib/site.ts` (leave a value `""` to hide it)
+- **Services (home tiles, menu, service pages, FAQs):** `src/lib/services.ts`
+- **Founders and team size:** `src/lib/team.ts`
+- **Rhyomai case study facts:** `src/lib/work.ts`; the page itself is `src/app/work/rhyomai/page.tsx`
+- **Page copy:** each route in `src/app/` (about, careers, contact, privacy, terms) and the home sections in `src/components/home/`
+- **Colours, fonts, angles, motion:** design tokens at the top of `src/app/globals.css`
+
+
+---
+
+## Deploy to Vercel
+
+1. Push this folder to a GitHub repository.
+2. On [vercel.com](https://vercel.com), choose **Add New → Project** and import the repository. Vercel detects Next.js automatically; keep the default settings.
+3. Under **Environment Variables**, add:
+   - `NEXT_PUBLIC_FORM_KEY` = your Web3Forms key
+   - `NEXT_PUBLIC_SITE_URL` = your production URL, e.g. `https://zhams.com`
+4. Click **Deploy**. Add your custom domain under **Settings → Domains**.
+
+Every push to the main branch redeploys automatically, including new photos.
+
+### Netlify (alternative)
+
+Build command `npm run build`, publish directory `out`, and add the same two
+environment variables.
+
+---
+
+## Project structure
+
+```
+src/
+  app/
+    layout.tsx          fonts, metadata, Navbar + Footer, Organization JSON-LD
+    page.tsx            home page
+    services/           overview + [slug] pages (one per registered activity)
+    work/               work index + rhyomai case study
+    about/ careers/ contact/ privacy/ terms/
+    not-found.tsx       branded 404
+    sitemap.ts robots.ts
+    globals.css         design tokens, facet animation, reduced-motion rules
+  components/
+    brand/              FacetMark (logo as animated facets), HeroMark
+    home/               home page sections (also reused on inner pages)
+    mockups/            coded device frames and service scenes
+    contact/            ContactForm (Web3Forms)
+    layout/             Navbar (with services mega-menu), Footer
+    ui/                 Button, Eyebrow, PageHeader, Faq, FacetList, ImageSlot, Input …
+  lib/                  site.ts, services.ts, team.ts, work.ts
+public/
+  logo.png
+  images/               drop photos here
+```
+
+## Before launch
+
+- Get written client permission before showing Rhyomai publicly (see the note in `src/lib/work.ts`).
+- After company registration, add "Pvt Ltd" and the CIN to the footer (see comment in `Footer.tsx`) and `legalName` to the JSON-LD in `layout.tsx`.
+- Have a lawyer review `/privacy` and `/terms`.
+- Confirm the promises on the home page, service timelines, tools lists and support FAQs match how you actually work.
