@@ -36,15 +36,15 @@ file with the **exact** name below into `public/images/` and rebuild (or restart
 
 | File                | Where it appears                         | Ratio |
 | ------------------- | ---------------------------------------- | ----- |
-| `rhyomai.jpg`       | Home, Work, case study header            | 4:5   |
-| `rhyomai-2.jpg`     | Case study, screens (patient app)        | 16:10 |
-| `rhyomai-3.jpg`     | Case study, screens (admin panel)        | 16:10 |
 | `lokesh.jpg`        | Founders (home and About)                | 3:4   |
 | `aravindh.jpg`      | Founders (home and About)                | 3:4   |
 | `vettri-selvam.jpg` | Founders (home and About)                | 3:4   |
 | `team.jpg`          | About, whole team                        | 16:10 |
 
-Until `rhyomai.jpg` exists, coded app screens are shown instead of a placeholder.
+Founders and the team photo are hidden until `showPeople` is set to `true` in `src/lib/team.ts`.
+
+Case study screenshots live in `public/images/work/` and are referenced directly from the
+case study pages and `src/components/mockups/WorkScreens.tsx`.
 
 Recommended sizes are in [`public/images/README.md`](public/images/README.md).
 Photos show in full colour inside a 2px ink frame.
@@ -79,7 +79,7 @@ message pointing visitors to your email address.
 - **Contact details, social links, site URL:** `src/lib/site.ts` (leave a value `""` to hide it)
 - **Services (home tiles, menu, service pages, FAQs):** `src/lib/services.ts`
 - **Founders and team size:** `src/lib/team.ts`
-- **Rhyomai case study facts:** `src/lib/work.ts`; the page itself is `src/app/work/rhyomai/page.tsx`
+- **Case studies:** project facts in `src/lib/work.ts`; pages in `src/app/work/<slug>/page.tsx`
 - **Page copy:** each route in `src/app/` (about, careers, contact, privacy, terms) and the home sections in `src/components/home/`
 - **Colours, fonts, angles, motion:** design tokens at the top of `src/app/globals.css`
 
@@ -112,7 +112,7 @@ src/
     layout.tsx          fonts, metadata, Navbar + Footer, Organization JSON-LD
     page.tsx            home page
     services/           overview + [slug] pages (one per registered activity)
-    work/               work index + rhyomai case study
+    work/               work index + case studies (jass-hospital, healthcare-app)
     about/ careers/ contact/ privacy/ terms/
     not-found.tsx       branded 404
     sitemap.ts robots.ts
@@ -132,7 +132,8 @@ public/
 
 ## Before launch
 
-- Get written client permission before showing Rhyomai publicly (see the note in `src/lib/work.ts`).
+- The healthcare app is under NDA: keep its name, client and core idea off the site (see the note in `src/lib/work.ts`).
+- Confirm JASS Hospital is happy to be named and linked as a case study.
 - After company registration, add "Pvt Ltd" and the CIN to the footer (see comment in `Footer.tsx`) and `legalName` to the JSON-LD in `layout.tsx`.
 - Have a lawyer review `/privacy` and `/terms`.
 - Confirm the promises on the home page, service timelines, tools lists and support FAQs match how you actually work.

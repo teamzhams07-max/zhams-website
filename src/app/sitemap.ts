@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
+import { projects } from "@/lib/work";
 
 // Static export: generate once at build time
 export const dynamic = "force-static";
@@ -11,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/",
     ...services.map((service) => `${service.href}/`),
     "/work/",
-    "/work/rhyomai/",
+    ...projects.map((project) => `${project.href}/`),
     "/about/",
     "/careers/",
     "/contact/",
