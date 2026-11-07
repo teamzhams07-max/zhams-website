@@ -133,7 +133,6 @@ public/
 ## Before launch
 
 - The healthcare app is under NDA: keep its name, client and core idea off the site (see the note in `src/lib/work.ts`).
-- Confirm JASS Hospital is happy to be named and linked as a case study.
 - After company registration, add "Pvt Ltd" and the CIN to the footer (see comment in `Footer.tsx`) and `legalName` to the JSON-LD in `layout.tsx`.
 - Have a lawyer review `/privacy` and `/terms`.
 - Confirm the promises on the home page, service timelines, tools lists and support FAQs match how you actually work.
