@@ -15,4 +15,4 @@ export const founders: Founder[] = [
   { name: "Vettri Selvam", role: "Co-Founder & COO", file: "vettri-selvam.jpg", bio: "" },
 ];
 
-export const teamSize = 16;
+export const teamSize = 10;

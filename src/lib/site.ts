@@ -1,3 +1,5 @@
+import { teamSize } from "./team";
+
 // Site-wide content that is reused in several places.
 // Leave a value as "" to hide it — empty contact rows and social icons are not rendered.
 
@@ -6,7 +8,7 @@ export const site = {
   // Domain not decided yet — set NEXT_PUBLIC_SITE_URL once it is (used for canonical + Open Graph URLs)
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://zhams.com",
   description:
-    "Z-Hams builds custom software, websites and long-term support for businesses, from a 16-person team in Chennai.",
+    `Z-Hams builds custom software, websites and long-term support for businesses, from a ${teamSize}-person team in Chennai.`,
   tagline: "We build the software your business runs on.",
   contact: {
     email: "teamzhams07@gmail.com",
