@@ -4,6 +4,7 @@ import { FeaturedWork } from "@/components/home/FeaturedWork";
 import { Founders } from "@/components/home/Founders";
 import { Hero } from "@/components/home/Hero";
 import { Services } from "@/components/home/Services";
+import { showPeople } from "@/lib/team";
 
 export default function Home() {
   return (
@@ -12,7 +13,7 @@ export default function Home() {
       <Services />
       <FeaturedWork />
       <Engagement />
-      <Founders />
+      {showPeople ? <Founders /> : null}
       <Cta />
     </>
   );

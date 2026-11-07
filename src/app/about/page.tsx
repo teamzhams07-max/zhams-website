@@ -8,11 +8,11 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/cn";
-import { teamSize } from "@/lib/team";
+import { showPeople, teamSize } from "@/lib/team";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${site.name} is a software company in Chennai, founded in 2026 by Lokesh, Aravindh and Vettri Selvam.`,
+  description: `${site.name} is a software company in Chennai, founded in 2026 by three friends.`,
   alternates: { canonical: "/about/" },
 };
 
@@ -104,26 +104,30 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="border-t-2 border-ink">
-        <Founders showAboutLink={false} />
-      </div>
+      {showPeople ? (
+        <>
+          <div className="border-t-2 border-ink">
+            <Founders showAboutLink={false} />
+          </div>
 
-      {/* The whole team: photo drops in as team.jpg */}
-      <section aria-labelledby="team-title" className="pb-20 lg:pb-28">
-        <div className="container-site grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <ImageSlot file="team.jpg" alt={`The ${site.name} team in Chennai`} mark={String(teamSize)} aspect="wide" />
-          </div>
-          <div className="lg:col-span-4">
-            <h2 id="team-title" className="heading text-2xl md:text-3xl">
-              And the {teamSize} people who build it with them.
-            </h2>
-            <p className="mt-4 text-lg text-ink-soft">
-              Mobile and web engineers, designers and testers, working together from one studio in Chennai.
-            </p>
-          </div>
-        </div>
-      </section>
+          {/* The whole team: photo drops in as team.jpg */}
+          <section aria-labelledby="team-title" className="pb-20 lg:pb-28">
+            <div className="container-site grid gap-10 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-8">
+                <ImageSlot file="team.jpg" alt={`The ${site.name} team in Chennai`} mark={String(teamSize)} aspect="wide" />
+              </div>
+              <div className="lg:col-span-4">
+                <h2 id="team-title" className="heading text-2xl md:text-3xl">
+                  And the {teamSize} people who build it with them.
+                </h2>
+                <p className="mt-4 text-lg text-ink-soft">
+                  Mobile and web engineers, designers and testers, working together from one studio in Chennai.
+                </p>
+              </div>
+            </div>
+          </section>
+        </>
+      ) : null}
 
       {/* Registered activities */}
       <section aria-labelledby="registered-title" className="cut-top bg-aubergine pb-16 pt-[calc(3.5vw+3.5rem)] text-paper">
