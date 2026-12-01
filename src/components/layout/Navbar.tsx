@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
-import { navLinks, site } from "@/lib/site";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { navLinks, phoneHref, site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/Button";
@@ -99,8 +99,12 @@ export function Navbar() {
       >
         Skip to content
       </a>
-      <nav aria-label="Primary" className="container-site flex h-16 items-center justify-between gap-8 lg:h-[4.5rem]">
-        <Link href="/" className="relative z-50 flex items-center gap-3" aria-label={`${site.name} home`}>
+      <nav aria-label="Primary" className="container-site flex h-16 items-center justify-between gap-3 sm:gap-8 lg:h-[4.5rem]">
+        <Link
+          href="/"
+          className="relative z-50 flex shrink-0 items-center gap-2 whitespace-nowrap sm:gap-3"
+          aria-label={`${site.name} home`}
+        >
           <FacetMark className="h-9 w-auto" />
           <span className="heading text-xl">{site.name}</span>
         </Link>
@@ -169,14 +173,36 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-5 lg:flex">
+          {site.contact.phone ? (
+            <a
+              href={phoneHref}
+              className="flex items-center gap-2 whitespace-nowrap font-semibold transition-colors hover:text-coral"
+            >
+              <Phone aria-hidden="true" strokeWidth={2.25} className="h-4 w-4 text-coral" />
+              <span className="sr-only">Call us: </span>
+              {site.contact.phone}
+            </a>
+          ) : null}
           <Button href="/contact">Start a project</Button>
         </div>
+
+        {/* Phones: tap to call, always beside the menu button */}
+        {site.contact.phone ? (
+          <a
+            href={phoneHref}
+            className="relative z-50 ml-auto inline-flex h-12 items-center gap-1.5 whitespace-nowrap text-sm font-semibold sm:gap-2 sm:text-base lg:hidden"
+            aria-label={`Call us: ${site.contact.phone}`}
+          >
+            <Phone aria-hidden="true" strokeWidth={2.25} className="h-4 w-4 shrink-0 text-coral sm:h-5 sm:w-5" />
+            <span className="max-[22rem]:hidden">{site.contact.phone}</span>
+          </a>
+        ) : null}
 
         <button
           ref={toggleRef}
           type="button"
-          className="relative z-50 -mr-2 inline-flex h-12 w-12 items-center justify-center lg:hidden"
+          className="relative z-50 -mr-2 inline-flex h-12 w-10 shrink-0 items-center justify-center sm:w-12 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -217,7 +243,16 @@ export function Navbar() {
             </li>
           ))}
         </ul>
-        <div className="mt-auto pt-10">
+        <div className="mt-auto space-y-3 pt-10">
+          {site.contact.phone ? (
+            <a
+              href={phoneHref}
+              className="flex items-center justify-center gap-2 border-2 border-ink py-3 text-lg font-semibold"
+            >
+              <Phone aria-hidden="true" strokeWidth={2.25} className="h-5 w-5 text-coral" />
+              Call {site.contact.phone}
+            </a>
+          ) : null}
           <Button href="/contact" size="lg" className="w-full">
             Start a project
           </Button>

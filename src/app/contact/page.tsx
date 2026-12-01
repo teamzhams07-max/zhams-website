@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { site } from "@/lib/site";
+import { phoneHref, site, whatsappHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -18,7 +18,8 @@ const nextSteps = [
 export default function ContactPage() {
   const details = [
     { term: "Email", value: site.contact.email, href: `mailto:${site.contact.email}` },
-    { term: "Phone / WhatsApp", value: site.contact.phone, href: `tel:${site.contact.phone.replace(/\s/g, "")}` },
+    { term: "Phone", value: site.contact.phone, href: phoneHref },
+    { term: "WhatsApp", value: whatsappHref ? "Chat with us on WhatsApp" : "", href: whatsappHref },
     { term: "Location", value: site.contact.location, href: undefined },
   ].filter((item) => item.value); // empty values in site.ts are hidden
 
@@ -38,7 +39,11 @@ export default function ContactPage() {
                 <dt className="font-mono text-[0.8125rem] text-ink-soft">{item.term}</dt>
                 <dd className="heading mt-1 text-xl">
                   {item.href ? (
-                    <a href={item.href} className="hover:text-coral">
+                    <a
+                      href={item.href}
+                      className="hover:text-coral"
+                      {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+                    >
                       {item.value}
                     </a>
                   ) : (

@@ -13,6 +13,7 @@ export const site = {
   contact: {
     email: "teamzhams07@gmail.com",
     phone: "+91 74489 03035",
+    whatsapp: true, // the phone number above is on WhatsApp; set false to hide the WhatsApp links
     location: "Chennai, India",
   },
   social: {
@@ -20,6 +21,17 @@ export const site = {
     instagram: "" as string, // profile URL
   },
 } as const;
+
+/** The phone number as a tel: link (spaces removed) */
+export const phoneHref = `tel:${site.contact.phone.replace(/\s/g, "")}`;
+
+/** WhatsApp chat link for the same number, with a greeting typed in for the visitor. "" when hidden. */
+export const whatsappHref =
+  site.contact.whatsapp && site.contact.phone
+    ? `https://wa.me/${site.contact.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
+        "Hi Z-Hams, I'd like to talk about a project.",
+      )}`
+    : "";
 
 // "Services" opens the mega-menu (see Navbar); these sit beside it
 export const navLinks = [

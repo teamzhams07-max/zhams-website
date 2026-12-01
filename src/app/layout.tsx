@@ -2,7 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { services } from "@/lib/services";
 import { site } from "@/lib/site";
+import { teamSize } from "@/lib/team";
 import "./globals.css";
 
 // Variable Archivo with its width axis: headlines are set expanded (see `display` in globals.css)
@@ -65,9 +68,22 @@ const organization = {
   name: site.name,
   url: site.url,
   logo: new URL("/logo.png", site.url).toString(),
+  description: site.description,
   email: site.contact.email,
+  ...(site.contact.phone ? { telephone: site.contact.phone.replace(/\s/g, "") } : {}),
   foundingDate: "2026",
-  address: { "@type": "PostalAddress", addressLocality: "Chennai", addressCountry: "IN" },
+  numberOfEmployees: { "@type": "QuantitativeValue", value: teamSize },
+  address: { "@type": "PostalAddress", addressLocality: "Chennai", addressRegion: "Tamil Nadu", addressCountry: "IN" },
+  areaServed: "IN",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: site.contact.email,
+    ...(site.contact.phone ? { telephone: site.contact.phone.replace(/\s/g, "") } : {}),
+    areaServed: "IN",
+    availableLanguage: ["English"],
+  },
+  knowsAbout: services.map((service) => service.name),
   sameAs: Object.values(site.social).filter(Boolean),
 };
 
@@ -87,6 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );

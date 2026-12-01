@@ -25,6 +25,16 @@ export function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/** A round speech bubble with a handset inside, the shape people recognise as WhatsApp */
+export function WhatsAppIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base(props)}>
+      <path d="M3.5 20.5l1.3-4.3A8.6 8.6 0 1 1 8 19.4z" />
+      <path d="M9 8.2c.2-.4.5-.5.8-.5h.5l.9 2.1-.7.9c.5 1 1.3 1.8 2.3 2.3l.9-.7 2.1.9v.5c0 .3-.1.6-.5.8-.7.4-1.6.5-2.4.1a8 8 0 0 1-3.9-3.9c-.4-.8-.3-1.7 0-2.5z" />
+    </svg>
+  );
+}
+
 export function InstagramIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base(props)}>

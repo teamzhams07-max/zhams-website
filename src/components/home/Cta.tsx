@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/Button";
-import { site } from "@/lib/site";
+import { phoneHref, site } from "@/lib/site";
 
 type CtaProps = {
   title?: string;
@@ -26,6 +26,11 @@ export function Cta({
             <a href={`mailto:${site.contact.email}`} className="font-semibold underline decoration-2 underline-offset-[6px]">
               {site.contact.email}
             </a>
+            {site.contact.phone ? (
+              <a href={phoneHref} className="font-semibold underline decoration-2 underline-offset-[6px]">
+                {site.contact.phone}
+              </a>
+            ) : null}
           </div>
         </div>
       </div>

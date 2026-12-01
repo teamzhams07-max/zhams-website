@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { navLinks, site } from "@/lib/site";
+import { navLinks, phoneHref, site, whatsappHref } from "@/lib/site";
 import { services } from "@/lib/services";
 import { FacetMark } from "@/components/brand/FacetMark";
-import { InstagramIcon, LinkedInIcon } from "@/components/icons/Social";
+import { InstagramIcon, LinkedInIcon, WhatsAppIcon } from "@/components/icons/Social";
 
 // Profiles without a URL in site.ts are left out
 const socials = [
@@ -45,8 +45,19 @@ export function Footer() {
               {site.contact.email}
             </a>
             {site.contact.phone ? (
-              <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className="mt-2 block text-lg hover:text-coral">
+              <a href={phoneHref} className="mt-2 block text-lg hover:text-coral">
                 {site.contact.phone}
+              </a>
+            ) : null}
+            {whatsappHref ? (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener"
+                className="mt-2 inline-flex items-center gap-2 text-lg hover:text-coral"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+                Chat on WhatsApp
               </a>
             ) : null}
             <p className="mt-2 text-paper/75">{site.contact.location}</p>
