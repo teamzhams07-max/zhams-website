@@ -41,3 +41,19 @@ export function HospitalSiteScreens({ className }: { className?: string }) {
     </div>
   );
 }
+
+/** Car detailing studio website: desktop in a browser frame, the phone layout overlapping it. */
+export function BlacklineSiteScreens({ className }: { className?: string }) {
+  return (
+    <div className={cn("relative pb-[12%] pr-[10%]", className)}>
+      <BrowserFrame url="blacklinedetailingstudio.netlify.app">
+        <div className="aspect-[16/10]">
+          <Screen src="/images/work/blackline-home.jpg" alt="Blackline Detailing Studio home page on desktop" />
+        </div>
+      </BrowserFrame>
+      <PhoneFrame className="absolute bottom-0 right-0 aspect-[39/84] w-[28%]">
+        <Screen src="/images/work/blackline-mobile.jpg" alt="Blackline Detailing Studio home page on a phone" />
+      </PhoneFrame>
+    </div>
+  );
+}

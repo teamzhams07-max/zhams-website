@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { Cta } from "@/components/home/Cta";
-import { HealthAppScreens, HospitalSiteScreens } from "@/components/mockups/WorkScreens";
+import { BlacklineSiteScreens, HealthAppScreens, HospitalSiteScreens } from "@/components/mockups/WorkScreens";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { projects, type Project } from "@/lib/work";
 
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 const visuals: Record<string, ReactNode> = {
+  "blackline-detailing": <BlacklineSiteScreens />,
   "jass-hospital": <HospitalSiteScreens />,
   "healthcare-app": <HealthAppScreens className="mx-auto max-w-sm" />,
 };

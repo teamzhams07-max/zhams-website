@@ -12,7 +12,7 @@ export const site = {
   tagline: "We build the software your business runs on.",
   contact: {
     email: "teamzhams07@gmail.com",
-    phone: "" as string, // e.g. "+91 98765 43210"
+    phone: "+91 74489 03035",
     location: "Chennai, India",
   },
   social: {

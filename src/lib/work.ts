@@ -15,6 +15,22 @@ export type Project = {
   url?: string;
 };
 
+export const blacklineSite: Project = {
+  slug: "blackline-detailing",
+  href: "/work/blackline-detailing",
+  name: "Blackline Detailing Studio",
+  client: "Blackline Detailing Studio, Kolathur, Chennai",
+  summary:
+    "The website for a car detailing, protection and customisation studio in Chennai: a dark, cinematic showroom for their work, eleven services, real customer reviews and booking one tap away.",
+  facts: [
+    { term: "Client", value: "Blackline Detailing Studio" },
+    { term: "Scope", value: "Website · Booking · Gallery" },
+    { term: "Services", value: "62012 · 62013" },
+    { term: "Status", value: "Live" },
+  ],
+  url: "https://blacklinedetailingstudio.netlify.app",
+};
+
 export const hospitalSite: Project = {
   slug: "jass-hospital",
   href: "/work/jass-hospital",
@@ -46,4 +62,4 @@ export const healthApp: Project = {
   ],
 };
 
-export const projects: Project[] = [hospitalSite, healthApp];
+export const projects: Project[] = [blacklineSite, hospitalSite, healthApp];

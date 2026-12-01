@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { HealthAppScreens, HospitalSiteScreens } from "@/components/mockups/WorkScreens";
-import { healthApp, hospitalSite, type Project } from "@/lib/work";
+import { BlacklineSiteScreens, HealthAppScreens, HospitalSiteScreens } from "@/components/mockups/WorkScreens";
+import { blacklineSite, healthApp, hospitalSite, type Project } from "@/lib/work";
 import { cn } from "@/lib/cn";
 
 function ProjectRow({ project, index, visual, flip }: { project: Project; index: number; visual: ReactNode; flip?: boolean }) {
@@ -35,11 +35,12 @@ export function FeaturedWork() {
       <div className="container-site">
         <Eyebrow tone="dark">Selected work</Eyebrow>
         <h2 id="work-title" className="display mt-5 text-[clamp(2.2rem,4.6vw,4rem)]">
-          Built for healthcare, where trust matters most.
+          Built for businesses people trust.
         </h2>
         <div className="mt-14 space-y-20 lg:space-y-28">
-          <ProjectRow project={hospitalSite} index={1} visual={<HospitalSiteScreens />} />
-          <ProjectRow project={healthApp} index={2} visual={<HealthAppScreens className="mx-auto max-w-md" />} flip />
+          <ProjectRow project={blacklineSite} index={1} visual={<BlacklineSiteScreens />} />
+          <ProjectRow project={hospitalSite} index={2} visual={<HospitalSiteScreens />} flip />
+          <ProjectRow project={healthApp} index={3} visual={<HealthAppScreens className="mx-auto max-w-md" />} />
         </div>
       </div>
     </section>
