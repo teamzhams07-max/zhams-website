@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { navLinks, phoneHref, site } from "@/lib/site";
+import { assistantsPage } from "@/lib/assistants";
+import { interiorPage } from "@/lib/interior";
 import { services } from "@/lib/services";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/Button";
@@ -142,6 +144,26 @@ export function Navbar() {
                   <Button href="/services" variant="text" className="mt-6">
                     All services
                   </Button>
+                  <Link
+                    href={assistantsPage.href}
+                    className="group mt-6 flex items-center gap-3 border-2 border-ink bg-violet px-3 py-2.5 text-paper hover:bg-ink"
+                  >
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-pill bg-gold" aria-hidden="true" />
+                    <span className="min-w-0 leading-tight">
+                      <span className="block font-semibold">{assistantsPage.name}</span>
+                      <span className="block text-[0.8125rem] text-paper/80">Meet Sana and JASS JR</span>
+                    </span>
+                  </Link>
+                  <Link
+                    href={interiorPage.href}
+                    className="group mt-3 flex items-center gap-3 border-2 border-ink px-3 py-2.5 hover:bg-stone"
+                  >
+                    <span className="h-2.5 w-2.5 shrink-0 bg-coral" aria-hidden="true" />
+                    <span className="min-w-0 leading-tight">
+                      <span className="block font-semibold group-hover:text-coral">{interiorPage.name}</span>
+                      <span className="block text-[0.8125rem] text-ink-soft">Homes, offices, shops</span>
+                    </span>
+                  </Link>
                 </div>
                 {services.map((service) => (
                   <Link
@@ -233,6 +255,18 @@ export function Navbar() {
               </Link>
             </li>
           ))}
+          <li className="border-b-2 border-ink">
+            <Link href={assistantsPage.href} className="flex items-baseline justify-between gap-4 py-3">
+              <span className="heading text-2xl">{assistantsPage.name}</span>
+              <span className="font-mono text-[0.75rem] text-ink-soft">Sana · JASS JR</span>
+            </Link>
+          </li>
+          <li className="border-b-2 border-ink">
+            <Link href={interiorPage.href} className="flex items-baseline justify-between gap-4 py-3">
+              <span className="heading text-2xl">{interiorPage.name}</span>
+              <span className="font-mono text-[0.75rem] text-ink-soft">Homes · offices</span>
+            </Link>
+          </li>
         </ul>
         <ul className="mt-8">
           {navLinks.map((link) => (

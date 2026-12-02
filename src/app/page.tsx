@@ -1,3 +1,5 @@
+import { Assistants } from "@/components/home/Assistants";
+import { Beyond } from "@/components/home/Beyond";
 import { Cta } from "@/components/home/Cta";
 import { Engagement } from "@/components/home/Engagement";
 import { FeaturedWork } from "@/components/home/FeaturedWork";
@@ -12,6 +14,8 @@ export default function Home() {
     <>
       <Hero />
       <Services />
+      <Assistants />
+      <Beyond />
       <FeaturedWork />
       <Reviews />
       <Engagement />

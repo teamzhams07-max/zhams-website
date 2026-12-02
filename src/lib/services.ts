@@ -33,10 +33,10 @@ export const services: Service[] = [
     href: "/services/custom-software",
     code: "62011",
     name: "Custom software",
-    short: "Mobile apps, web apps and internal tools, built for how you work.",
+    short: "Mobile apps, web apps, billing software and CRMs, built for how you work.",
     summary:
-      "We design and build software around your business: customer apps for iOS and Android, web platforms, admin panels and the internal tools your team uses every day. You own every line of it.",
-    includes: ["iOS and Android apps", "Web applications", "Admin panels and dashboards", "APIs and integrations"],
+      "We design and build software around your business: customer apps for iOS and Android, web platforms, billing software, CRMs and the internal tools your team uses every day. You own every line of it.",
+    includes: ["iOS and Android apps", "Web applications", "Billing software", "CRM systems", "Admin panels and dashboards", "APIs and integrations"],
     scene: "build",
     headline: "Software that fits the way your business already works.",
     intro:
@@ -45,6 +45,14 @@ export const services: Service[] = [
     offer: [
       { title: "Mobile apps", text: "iOS and Android apps from one shared codebase, or fully native when the product needs it." },
       { title: "Web applications", text: "Customer portals, booking systems, marketplaces and software-as-a-service products." },
+      {
+        title: "Billing software",
+        text: "Invoices, GST bills, receipts, stock and daily sales reports, built around how your counter or office actually bills.",
+      },
+      {
+        title: "CRM systems",
+        text: "One place for every lead and customer: follow-ups, call notes, pipelines and reminders, so nothing slips.",
+      },
       { title: "Admin panels & dashboards", text: "The tools your team uses to run the product: users, content, orders and reports." },
       { title: "APIs & integrations", text: "Payments, SMS, WhatsApp, maps, accounting software and the systems you already use." },
     ],

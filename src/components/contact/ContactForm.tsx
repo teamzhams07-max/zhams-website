@@ -10,7 +10,7 @@ import { Input, Textarea } from "@/components/ui/Input";
 const FORM_KEY = process.env.NEXT_PUBLIC_FORM_KEY;
 const ENDPOINT = "https://api.web3forms.com/submit";
 
-const topics = [...services.map((service) => service.name), "Not sure yet"];
+const topics = [...services.map((service) => service.name), "AI assistant", "Interior design", "Not sure yet"];
 
 type Status = "idle" | "sending" | "success" | "error";
 

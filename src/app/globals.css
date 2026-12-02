@@ -211,6 +211,110 @@
   }
 }
 
+/* ------------------------------------------------------------------
+   Sana's portrait (components/assistants/SanaAvatar.tsx)
+   ------------------------------------------------------------------ */
+.sana-ring {
+  border-color: var(--color-ink);
+  transition:
+    border-color 300ms,
+    box-shadow 300ms;
+}
+[data-sana="listening"] .sana-ring {
+  border-color: var(--color-coral);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-coral) 25%, transparent);
+}
+[data-sana="thinking"] .sana-ring {
+  border-color: var(--color-stone);
+  border-top-color: var(--color-gold);
+  animation: sana-spin 900ms linear infinite;
+}
+[data-sana="speaking"] .sana-ring {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 22px 4px color-mix(in srgb, var(--color-gold) 55%, transparent);
+}
+.sana-head {
+  transform-origin: 50% 85%;
+}
+[data-sana="speaking"] .sana-head {
+  animation: sana-talk 2.6s ease-in-out infinite;
+}
+[data-sana="listening"] .sana-head {
+  animation: sana-listen 3s ease-in-out infinite;
+}
+/* Colours sampled from the portrait so the eyelid and mouth blend in */
+.sana-lid {
+  border-radius: 45% 45% 50% 50%;
+  background: linear-gradient(#6f6299 0 72%, #120a24 72% 100%);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  animation: sana-blink 4.2s infinite;
+}
+.sana-mouth {
+  background: #2b1433;
+  transform: scaleY(0.08);
+  transform-origin: 50% 30%;
+}
+[data-sana="speaking"] .sana-mouth {
+  animation: sana-mouth 420ms ease-in-out infinite alternate;
+}
+[data-sana="still"] .sana-lid {
+  animation: none;
+}
+@keyframes sana-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes sana-talk {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: rotate(-2deg) translateY(-1px);
+  }
+  55% {
+    transform: rotate(1.5deg);
+  }
+  80% {
+    transform: rotate(-1deg) translateY(-1.5px);
+  }
+}
+@keyframes sana-listen {
+  0%,
+  100% {
+    transform: rotate(-2deg) scale(1.01);
+  }
+  50% {
+    transform: rotate(-3.5deg) scale(1.02);
+  }
+}
+@keyframes sana-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(0);
+  }
+  95% {
+    transform: scaleY(1);
+  }
+}
+@keyframes sana-mouth {
+  0% {
+    transform: scaleY(0.1);
+  }
+  40% {
+    transform: scaleY(0.9);
+  }
+  70% {
+    transform: scaleY(0.35);
+  }
+  100% {
+    transform: scaleY(0.75);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

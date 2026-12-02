@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Cta } from "@/components/home/Cta";
 import { HospitalSiteScreens } from "@/components/mockups/WorkScreens";
+import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { assistantsPage } from "@/lib/assistants";
 import { FacetList } from "@/components/ui/FacetList";
 import { CaseHeader } from "@/components/work/CaseHeader";
 import { ScreenFigure } from "@/components/work/ScreenFigure";
@@ -31,8 +33,8 @@ const features = [
   },
   {
     title: "Help at every step",
-    text: "An on-site assistant answers questions and helps with booking, and WhatsApp, a 24/7 call button and current offers stay one tap away.",
-    points: ["Booking assistant", "WhatsApp and call shortcuts", "Offers ticker"],
+    text: "JASS JR, the on-site assistant, books visits by chat, fills in forms with visitors and puts emergencies first. WhatsApp, a 24/7 call button and current offers stay one tap away.",
+    points: ["JASS JR assistant, by text or voice", "WhatsApp and call shortcuts", "Offers ticker"],
   },
 ];
 
@@ -79,6 +81,12 @@ export default function HospitalCasePage() {
               </li>
             ))}
           </ol>
+          <div className="mt-6 flex flex-col gap-4 border-2 border-ink bg-violet p-6 text-paper sm:flex-row sm:items-center sm:justify-between md:px-10">
+            <p className="heading text-xl md:text-2xl">Everything JASS JR can do, and how we built it.</p>
+            <Button href={`${assistantsPage.href}#jass-jr`} variant="outline" tone="dark" arrow className="self-start sm:self-auto">
+              Meet JASS JR
+            </Button>
+          </div>
         </div>
       </section>
 

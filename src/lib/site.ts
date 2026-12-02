@@ -36,6 +36,7 @@ export const whatsappHref =
 // "Services" opens the mega-menu (see Navbar); these sit beside it
 export const navLinks = [
   { label: "Work", href: "/work" },
+  { label: "Products", href: "/products" },
   { label: "About", href: "/about" },
   { label: "Careers", href: "/careers" },
 ] as const;

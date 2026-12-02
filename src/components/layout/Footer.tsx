@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { navLinks, phoneHref, site, whatsappHref } from "@/lib/site";
+import { assistantsPage } from "@/lib/assistants";
+import { interiorPage } from "@/lib/interior";
 import { services } from "@/lib/services";
 import { FacetMark } from "@/components/brand/FacetMark";
 import { InstagramIcon, LinkedInIcon, WhatsAppIcon } from "@/components/icons/Social";
@@ -11,7 +13,14 @@ const socials = [
 ].filter((social) => social.href);
 
 const columns = [
-  { title: "Services", links: services.map((service) => ({ label: service.name, href: service.href })) },
+  {
+    title: "Services",
+    links: [
+      ...services.map((service) => ({ label: service.name, href: service.href })),
+      { label: assistantsPage.name, href: assistantsPage.href },
+      { label: interiorPage.name, href: interiorPage.href },
+    ],
+  },
   { title: "Company", links: [...navLinks, { label: "Contact", href: "/contact" }] },
   {
     title: "Legal",
